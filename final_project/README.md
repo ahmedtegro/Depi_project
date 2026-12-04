@@ -1,27 +1,16 @@
-# Renewable Energy: Solar Output Fluctuation Analysis
+# SQL Part
 
-A data science project that studies why solar energy output fluctuates and how weather conditions affect it. The data covers 196,776 readings taken every 15 minutes, from 2017-01-01 to 2022-08-31.
+File: `renewable_solar_energy_sql.sql` (SQLite 3)
 
-## Repository structure
+It contains the table definitions, indexes, data quality checks, 15 analysis queries and 4 reusable views.
 
-| Folder | Content |
-|---|---|
-| `EDA` | Data cleaning and exploratory analysis notebook, raw and cleaned data |
-| `ML` | Daily energy prediction models, training script, results |
-| `Dashboard` | Streamlit dashboard with filters, KPIs, trends and a live simulator |
-| `SQL` | SQLite database script, analysis queries and views |
+## Option 1: one command
+1. Install Python 3.10+ and pandas: `pip install pandas`
+2. Run from this folder: `python build_database.py`
 
-## How to run
+This creates `renewable_solar_energy.db`, loads `renewable_clean.csv` and `renewable_daily.csv` from the `EDA` folder, and creates the tables and views. Open the .db file in DB Browser for SQLite to run the queries.
 
-- Dashboard: open the `Dashboard` folder and run `run_dashboard.bat` (Windows) or `bash run_dashboard.sh` (macOS/Linux). Python 3.10+ is required.
-- ML: open the `ML` folder, run `pip install -r requirements.txt`, then `python train_model.py`.
-- SQL: open the `SQL` folder and follow its README.
-- EDA: open `EDA/renewable_cleaning_eda22.ipynb` in Jupyter. The data files are in the same folder.
-
-## Main ML result
-
-Extra Trees was selected on validation MAE. On the final chronological test period (2021-07-04 to 2022-08-30) it reached MAE 6.715 kWh, RMSE 11.487 kWh and R2 0.909. The model uses daily weather averages of the same date, so it is an estimate once the weather is known, not a forecast made before the day starts.
-
-## Team
-
-Add the team members and the supervisor here.
+## Option 2: DB Browser for SQLite
+1. Create a new database and run the `CREATE TABLE` and `CREATE INDEX` statements from the top of the SQL file.
+2. File > Import > Table from CSV file: import `EDA/renewable_clean.csv` into `renewable_energy` and `EDA/renewable_daily.csv` into `renewable_daily`.
+3. Run the rest of the SQL file.
